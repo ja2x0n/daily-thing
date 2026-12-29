@@ -1,0 +1,37 @@
+{
+  "name": "daily-thing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Actions와 Discord Webhook 기반 개인 맞춤형 뉴스·메일·대회 자동 브리핑 시스템",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@11.19.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run build && pnpm test",
+    "job:news": "node --env-file-if-exists=.env --import tsx src/jobs/news.ts",
+    "job:gmail": "node --env-file-if-exists=.env --import tsx src/jobs/gmail.ts",
+    "job:contest": "node --env-file-if-exists=.env --import tsx src/jobs/contest.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "imapflow": "^2.15.2",
+    "mailparser": "^3.15.15",
+    "rss-parser": "^3.13.0"
+  }
+}

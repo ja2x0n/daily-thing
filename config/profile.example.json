@@ -1,0 +1,15 @@
+{
+  "role": "Software Engineer",
+  "status": "재학 중 / 개인 프로젝트 진행",
+  "interests": ["TypeScript", "Node.js", "웹 프론트엔드", "AI 활용"],
+  "news": {
+    "excludeKeywords": ["가십", "연예"]
+  },
+  "gmail": {
+    "importantCategories": ["학교", "대회", "GitHub", "계정/결제"]
+  },
+  "contest": {
+    "eligible": ["SW/IT", "대학생", "청년", "해커톤"],
+    "exclude": ["초등학생 전용", "중고등학생 전용", "오프라인 지방 상주 필수"]
+  }
+}
